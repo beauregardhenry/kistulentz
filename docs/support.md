@@ -34,7 +34,7 @@ Kistulentz doesn't update itself. To update, quit Kistulentz, download the lates
 AI is optional. Readability guidance, spelling and grammar, **Polish**, and project reports all work without it.
 
 - **OpenAI or Anthropic:** open **Kistulentz → Settings…**, paste your own API key, and click **Save key**. Your provider may charge you for what you use.
-- **Ollama, on your own Mac:** install and open Ollama, then open **Kistulentz → Settings…** to see the models it finds. Choose one and click **Use Ollama for Polish and Rewrite**. Despite that button's name, Polish never uses AI.
+- **Ollama, on your own Mac:** install and open Ollama, then open **Kistulentz → Settings…** to see the models it finds. Choose one and click **Use Ollama for AI Features** (called **Use Ollama for Polish and Rewrite** in version 0.25.0 and earlier). Polish itself never uses AI.
 
 To switch providers, use the menu in the editor toolbar that shows the current provider's name. Then select a passage and choose **Rewrite**, or choose **Deepen w/ AI** where it appears. You'll see what will be sent, and nothing goes until you confirm.
 
