@@ -280,7 +280,7 @@ struct SettingsView: View {
                     .accessibilityIdentifier("OllamaModelPicker")
 
                     HStack {
-                        Button("Use Ollama for Polish and Rewrite") {
+                        Button("Use Ollama for AI Features") {
                             settings.provider = .ollama
                             statusMessage = "Ollama is now the selected writing provider."
                         }

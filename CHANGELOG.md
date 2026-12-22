@@ -8,6 +8,11 @@ merged changes are recorded under [Unreleased].
 
 ## [Unreleased]
 
+### Changed
+
+- The Ollama button in Settings now reads **Use Ollama for AI Features** instead of "Use Ollama for
+  Polish and Rewrite". Polish always runs its own local rules and never uses an AI provider.
+
 ### Fixed
 
 - **Reading HTML no longer contacts the web.** Adding a saved web page or web archive to the
