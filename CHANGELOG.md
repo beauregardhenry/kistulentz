@@ -10,6 +10,12 @@ merged changes are recorded under [Unreleased].
 
 ### Fixed
 
+- **Reading HTML no longer contacts the web.** Adding a saved web page or web archive to the
+  Research Library let macOS fetch the images and styles the page linked to, and so could a
+  malformed EPUB chapter or an imported HTML document with unusual markup. No writing was sent,
+  but the sites could see the request. Kistulentz now rebuilds the page from text and formatting
+  tags alone before macOS reads it. Pages that do not declare an encoding are also read as UTF-8
+  when they are valid UTF-8, so accented letters and curly quotes survive.
 - The post-merge coverage and test-count ratchet workflows could race: both run on every push to
   `main`, and when one merge raised both baselines, whichever pushed second was rejected because
   `main` had already moved, failing that job without raising its baseline. Each now rebases its

@@ -263,19 +263,11 @@ enum ResearchTextExtractor {
            let root = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
            let resource = root["WebMainResource"] as? [String: Any],
            let resourceData = resource["WebResourceData"] as? Data {
-            return htmlText(resourceData)
+            return NetworkFreeHTML.text(
+                from: resourceData,
+                declaredEncoding: resource["WebResourceTextEncodingName"] as? String
+            )
         }
-        return htmlText(data)
-    }
-
-    private static func htmlText(_ data: Data) -> String {
-        if let attributed = try? NSAttributedString(
-            data: data,
-            options: [.documentType: NSAttributedString.DocumentType.html],
-            documentAttributes: nil
-        ) {
-            return attributed.string
-        }
-        return String(data: data, encoding: .utf8) ?? ""
+        return NetworkFreeHTML.text(from: data)
     }
 }

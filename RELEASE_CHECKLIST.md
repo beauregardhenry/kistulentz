@@ -43,6 +43,7 @@ Use this checklist for every staged release. Do not publish when a data-loss, ac
 - Validate EPUB with EPUBCheck when installed and perform the documented external/manual checks
 - Verify release notes describe limitations, ad-hoc signing, Sequoia requirement, and lack of automatic updates
 - Create and push the annotated version tag from the verified commit, confirm the release workflow publishes the DMG, ZIP, SBOM, and checksums with GitHub provenance and SBOM attestations, then download and verify the public release assets
+- After publishing, rebuild the public pages with `scripts/build-site.py` into the `kistulentz/` folder of the `software` repository, so the published privacy policy and support page describe the released app
 
 ## Developer ID signing and notarization
 
