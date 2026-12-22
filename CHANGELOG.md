@@ -8,10 +8,16 @@ merged changes are recorded under [Unreleased].
 
 ## [Unreleased]
 
+## [0.25.1] - 2026-12-21
+
+A privacy fix for web pages, and a clearer Ollama button.
+
 ### Changed
 
 - The Ollama button in Settings now reads **Use Ollama for AI Features** instead of "Use Ollama for
-  Polish and Rewrite". Polish always runs its own local rules and never uses an AI provider.
+  Polish and Rewrite". Polish always runs its own local rules and never uses an AI provider. (#135)
+- Lettered lists in imported HTML documents now become numbered lists instead of bulleted ones, a
+  side effect of the fix below. (#134)
 
 ### Fixed
 
@@ -20,7 +26,9 @@ merged changes are recorded under [Unreleased].
   malformed EPUB chapter or an imported HTML document with unusual markup. No writing was sent,
   but the sites could see the request. Kistulentz now rebuilds the page from text and formatting
   tags alone before macOS reads it. Pages that do not declare an encoding are also read as UTF-8
-  when they are valid UTF-8, so accented letters and curly quotes survive.
+  when they are valid UTF-8, so accented letters and curly quotes survive. (#134)
+- Imported HTML documents could gain stray characters, such as `â€º` in place of `›`, because macOS
+  was left to guess the encoding of the cleaned-up page. It is now told the page is UTF-8. (#134)
 - The post-merge coverage and test-count ratchet workflows could race: both run on every push to
   `main`, and when one merge raised both baselines, whichever pushed second was rejected because
   `main` had already moved, failing that job without raising its baseline. Each now rebases its

@@ -17,7 +17,7 @@ struct WhatsNewView: View {
                     Text("What’s New in Kistulentz \(version)")
                         .font(.largeTitle.bold())
                         .accessibilityIdentifier("KistulentzWhatsNew")
-                    Text("A lighter parser, a daily recap, and clearer practice.")
+                    Text("A privacy fix for web pages, and a clearer Ollama button.")
                         .font(.title3)
                         .foregroundStyle(.secondary)
                 }
@@ -25,22 +25,22 @@ struct WhatsNewView: View {
 
             VStack(alignment: .leading, spacing: 16) {
                 whatsNewItem(
-                    "A lighter touch on your Mac",
-                    detail: "The English pack's language model now unloads itself after three idle minutes, and a new While you write setting lets you choose Responsive, Balanced (the new default, about two seconds after you pause), or Off.",
-                    systemImage: "gauge.with.dots.needle.33percent",
-                    identifier: "WhatsNewLighterParser"
+                    "Reading a web page stays on your Mac",
+                    detail: "Adding a saved web page to the Research Library could load the images and styles it linked to, and so could some imported HTML documents and damaged EPUB chapters. Your writing was never sent, but those sites could see the request. Kistulentz no longer loads any of it.",
+                    systemImage: "lock.shield",
+                    identifier: "WhatsNewPrivateHTML"
                 )
                 whatsNewItem(
-                    "Today's recap in Your Writing Growth",
-                    detail: "See how clean today's writing was against your own usual day, and how many suggestions you applied or declined. It never judges how much you wrote.",
-                    systemImage: "chart.bar.doc.horizontal",
-                    identifier: "WhatsNewDailyRecap"
+                    "Fewer garbled characters from web pages",
+                    detail: "Accents, curly quotes, and other special characters could turn into stray symbols when you imported an HTML document or added a saved web page to the Research Library. They now come through correctly in many more pages.",
+                    systemImage: "doc.plaintext",
+                    identifier: "WhatsNewWebPageEncoding"
                 )
                 whatsNewItem(
-                    "Exercises now say where they lean",
-                    detail: "Self-Edit Exercises already favored the suggestions you decline most. They now tell you which ones, once there's enough history to say.",
-                    systemImage: "pencil.and.outline",
-                    identifier: "WhatsNewExerciseFocus"
+                    "A clearer Ollama button",
+                    detail: "The button in Settings now says Use Ollama for AI Features. Polish always uses Kistulentz's own local rules, never AI.",
+                    systemImage: "cpu",
+                    identifier: "WhatsNewOllamaButton"
                 )
             }
 
