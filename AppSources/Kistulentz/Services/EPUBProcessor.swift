@@ -150,17 +150,7 @@ struct EPUBProcessor {
             return (xhtml.title, normalize(xhtml.text))
         }
 
-        guard let attributed = try? NSAttributedString(
-            data: data,
-            options: [
-                .documentType: NSAttributedString.DocumentType.html,
-                .characterEncoding: String.Encoding.utf8.rawValue
-            ],
-            documentAttributes: nil
-        ) else {
-            return nil
-        }
-        return (nil, normalize(attributed.string))
+        return (nil, normalize(NetworkFreeHTML.text(from: data)))
     }
 
     private static func normalize(_ text: String) -> String {

@@ -33,12 +33,12 @@ enum HTMLDocumentImporter: DocumentFormatImporter {
             throw DocumentImportError.unreadableDocument
         }
         let sanitized = HTMLImportSanitizer.prepare(source, sourceURL: url)
-        guard let cleanData = sanitized.html.data(using: .utf8) else {
-            throw DocumentImportError.unreadableDocument
-        }
         let attributed = try NSAttributedString(
-            data: cleanData,
-            options: [.documentType: NSAttributedString.DocumentType.html],
+            data: Data(NetworkFreeHTML.markup(sanitized.html, keepingFormatting: true).utf8),
+            options: [
+                .documentType: NSAttributedString.DocumentType.html,
+                .characterEncoding: String.Encoding.utf8.rawValue
+            ],
             documentAttributes: nil
         )
         return RichDocumentImportDraftBuilder.make(

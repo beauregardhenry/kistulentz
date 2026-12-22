@@ -36,11 +36,10 @@ Kistulentz also uses the network in these cases:
 - A DOI lookup sends the entered DOI to Crossref.
 - An ISBN lookup sends the entered ISBN to Open Library.
 - Confirming the English pack download gets an architecture-specific runtime and Benepar model from a Kistulentz GitHub release. It uploads no writing.
-- Adding a saved web page or web archive to the Research Library reads its text using macOS. While doing so, macOS may load images or styles that the page links to from their original websites. The same can happen with a damaged EPUB chapter that links to online images. No writing is sent.
 
 As with any internet connection, a service that is contacted can see the Mac's IP address.
 
-Benepar parsing, local OCR, project migration and recovery, local revision scans, and publication exports do not contact an AI provider. The installed English pack runs offline and receives text only through a local child process. Importing an HTML document as Markdown does not download its remote images. Kistulentz does not automatically upload complete EPUB files, complete projects, or complete reference libraries.
+Benepar parsing, local OCR, project migration and recovery, local revision scans, and publication exports do not contact an AI provider. The installed English pack runs offline and receives text only through a local child process. Importing an HTML document, or adding a saved web page or EPUB to a library, does not download the images or styles it links to. Kistulentz does not automatically upload complete EPUB files, complete projects, or complete reference libraries.
 
 Publication submission folders include a shareable Markdown report, PDF report, package manifest, and checksum list. These diagnostics intentionally omit manuscript prose and excerpts. External-validator output is summarized rather than copied into the shareable report because another tool could echo publication content.
 
