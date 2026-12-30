@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kistulentz: a writing app for Mac that makes every sentence earn its place</title>
+<meta name="description" content="A Markdown editor for writers on Mac, with live readability guidance, a whole-book organizer, and AI only when you ask. {{AVAIL}}. Try the highlighter on this page.">
+<meta name="theme-color" content="#011b3d">
+<link rel="canonical" href="https://software.withsasquatch.com/kistulentz/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://software.withsasquatch.com/kistulentz/">
+<meta property="og:title" content="Kistulentz: make every sentence earn its place">
+<meta property="og:description" content="A writing app for Mac with live readability guidance. Try the highlighter right on the page.">
+<meta property="og:image" content="https://software.withsasquatch.com/kistulentz/img/share.jpg">
+<meta property="og:image:alt" content="The Kistulentz editor, with a chapter open and its suggestions beside it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#more">Skip the demo</a>
+
+<header class="hero">
+  <nav class="top">
+    <a class="name" href="./"><img src="icon.png" width="36" height="36" alt="">Kistulentz</a>
+    <a href="#price">Price</a>
+    <a href="support/">Support</a>
+  </nav>
+
+  <div class="hero-in">
+    <div class="pitch">
+      <h1>Make every sentence earn its place.</h1>
+      <p>Kistulentz is a writing app for Mac that shows you, as you type, which sentences are hard to read, which words are doing nothing, and which phrases sound like a machine wrote them. Then it gets out of the way.</p>
+      {{CTA:hero}}
+      <p class="fine">{{AVAIL}}. {{PRICE}} a year.<br>For macOS Sequoia, on Apple silicon or Intel.</p>
+    </div>
+
+    <div class="demo" aria-label="Try the Kistulentz highlighter">
+      <p class="hint" id="hint" role="status">Try it: rewrite the red sentence and watch the grade fall.</p>
+      <div class="app">
+        <div class="bar-top" aria-hidden="true"><i></i><i></i><i></i><span>Chapter 1.md</span></div>
+        <div class="app-in">
+          <div class="pane">
+            <div class="paper" id="paper">
+              <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+              <textarea id="draft" spellcheck="false" aria-label="A draft to edit" aria-describedby="hint"></textarea>
+            </div>
+          </div>
+          <aside class="side" aria-label="Readability">
+            <div class="grade"><b id="grade">0</b><span>reading grade<br><em id="aim">aim for 6 or lower</em></span></div>
+            <p class="counts"><span><b id="words">0</b> words</span><span><b id="sentences">0</b> sentences</span></p>
+            <ul class="legend">
+              <li class="k-hard"><i></i>Hard to read<b id="n-hard">0</b></li>
+              <li class="k-vhard"><i></i>Very hard to read<b id="n-vhard">0</b></li>
+              <li class="k-adverb"><i></i>Adverbs<b id="n-adverb">0</b></li>
+              <li class="k-passive"><i></i>Passive voice<b id="n-passive">0</b></li>
+              <li class="k-phrase"><i></i>Simpler phrase<b id="n-phrase">0</b></li>
+              <li class="k-ai"><i></i>Sounds like AI<b id="n-ai">0</b></li>
+            </ul>
+            <button class="reset" id="reset" type="button">Start over</button>
+          </aside>
+        </div>
+      </div>
+      <div class="won" id="won" role="dialog" aria-labelledby="won-title" hidden>
+        <h2 id="won-title" tabindex="-1">Grade <span id="won-grade"></span>. That reads easily.</h2>
+        <p>That’s Kistulentz on one paragraph. In the app it works across every chapter of your book, and nothing is ever rewritten unless you ask.</p>
+        {{CTA:demo}}
+        <button class="again" id="again" type="button">Keep editing</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="more">
+  <section class="row">
+    <div class="words">
+      <h2>It points. You decide.</h2>
+      <p>Every highlight comes with a reason, and suggestions wait beside the page. Accept one, rewrite it your way, or decline it. Decline the same kind of advice a couple of times and Kistulentz stops flagging it in that project, writing down what it learned in a style file you can read and edit.</p>
+      <ul class="ticks">
+        <li>A target reading grade, with the live grade, word count and reading time</li>
+        <li>Spelling and grammar from your Mac, never from a server</li>
+        <li>Local Polish makes safe fixes without AI and never invents prose</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <img src="img/editor.webp" width="1600" height="1011" loading="lazy" alt="Kistulentz with a chapter open, its reading grade on the left and suggestions on the right">
+    </figure>
+  </section>
+
+  <section class="book">
+    <h2>Built for a whole book.</h2>
+    <p class="lead">A Kistulentz project is a folder of ordinary Markdown files. These are the tools that sit on top of it.</p>
+    <dl class="tools">
+      <div><dt>Corkboard and outliner</dt><dd>Parts, chapters and scenes on cards with synopses, status and target lengths. Reordering them never moves files unless you approve it.</dd></div>
+      <div><dt>The project Bible</dt><dd>Names, places, terms, timelines and chapter facts, kept up to date as you write, with your own corrections kept.</dd></div>
+      <div><dt>A manuscript report</dt><dd>Structure, pacing, continuity, repetition and voice across the whole book, updated on your Mac as you go.</dd></div>
+      <div><dt>Six beta readers</dt><dd>General, fiction and nonfiction readers that flag what a real one might trip on, plus readers you write yourself.</dd></div>
+      <div><dt>De-stink review</dt><dd>Finds stock phrasing, samey sentence shapes and the habits that make prose sound machine-made, and scores the draft.</dd></div>
+      <div><dt>Import from Word</dt><dd>DOCX, RTF, OpenDocument and HTML come in as Markdown, with tracked changes shown as cards to accept or reject.</dd></div>
+      <div><dt>A reference library</dt><dd>Add the EPUBs you admire and compare your draft’s voice, vocabulary and tempo against them, on your Mac.</dd></div>
+      <div><dt>Snapshots and recovery</dt><dd>Named versions, side-by-side comparisons, and drafts that survive a crash.</dd></div>
+    </dl>
+  </section>
+
+  <section class="private">
+    <h2>AI only when you ask for it.</h2>
+    <div class="cols">
+      <p>Highlights, reports, the Bible, beta readers and Polish all run on your Mac. Kistulentz works completely without AI.</p>
+      <p>When you want a rewrite, use Ollama on your own Mac, or your own OpenAI or Anthropic key. Before anything is sent, you see where it’s going and exactly what it contains.</p>
+      <p>No ads, no analytics and no accounts. Your documents are files in folders you choose, and your keys stay in your Mac’s Keychain.</p>
+    </div>
+    <p class="more"><a href="privacy/">Read the privacy policy</a></p>
+  </section>
+
+  <section class="price" id="price">
+    <h2>One price, every feature.</h2>
+    <div class="plan">
+      <p class="cost"><b>{{PRICE}}</b> a year</p>
+      <p class="per">About $1.67 a month, on the Mac App Store.</p>
+      <ul class="ticks">
+        <li>Every tool on this page, with nothing else to buy</li>
+        <li>Fiction and nonfiction projects of any length</li>
+        <li>Cancel any time in your Apple Account settings</li>
+      </ul>
+      {{CTA:price}}
+      <p class="fine">{{AVAIL}}. AI features need Ollama, which is free, or your own OpenAI or Anthropic account, which those companies bill for.</p>
+    </div>
+  </section>
+
+  <section class="answers">
+    <h2>Before you buy</h2>
+    <dl>
+      <div><dt>Is my writing uploaded anywhere?</dt><dd>No. Everything runs on your Mac unless you choose an AI rewrite, and then you see exactly what will be sent first.</dd></div>
+      <div><dt>Do I need an AI subscription?</dt><dd>No. Every highlight, report and reader works without one. For AI rewrites you can use Ollama for free on your Mac, or your own OpenAI or Anthropic key.</dd></div>
+      <div><dt>Will it change my words?</dt><dd>Only when you say so. Highlights are advice, Polish shows each fix before it applies, and Undo works as it does everywhere on your Mac.</dd></div>
+      <div><dt>Where are my files?</dt><dd>In ordinary folders you choose, as Markdown. Open them in any other app, back them up any way you like, and take them with you.</dd></div>
+      <div><dt>Is it for fiction or nonfiction?</dt><dd>Both. Projects come in fiction and nonfiction kinds, with scenes or sections, and readers and reports for each.</dd></div>
+      <div><dt>Which Macs does it run on?</dt><dd>Any Mac with Apple silicon or Intel running macOS Sequoia 15 or later.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<section class="last">
+  <h2>Write the draft. Then make it sing.</h2>
+  <p class="lead">{{AVAIL}}, for {{PRICE}} a year.</p>
+  {{CTA:end}}
+</section>
+
+<footer><span>Kistulentz, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></span><a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="mailto:kistulentz@withsasquatch.com">kistulentz@withsasquatch.com</a></footer>
+
+<div class="stick" id="stick">{{CTA:bar}}</div>
+
+<script src="demo.js"></script>
+</body>
+</html>

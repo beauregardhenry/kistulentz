@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Builds Kistulentz's small public site: a landing page, the privacy policy and support.
+"""Builds Kistulentz's public site: the front page, the privacy policy and support.
 
     python3 scripts/build-site.py <output-dir>
 
 The output goes in the kistulentz/ folder of the beauregardhenry/software repository, which
 GitHub Pages serves at https://software.withsasquatch.com/kistulentz/. The policy and support
 pages are rendered from PRIVACY.md and docs/support.md, so edit those files and rebuild rather
-than editing the HTML. Everything already in <output-dir> except .git is replaced.
+than editing the HTML. The front page is docs/site; its screenshot is a capture of the app's window.
+Everything already in <output-dir> except .git is replaced.
 
 Needs macOS: the icon is resized with sips.
 """
@@ -140,18 +141,28 @@ subprocess.run(["sips", "-z", "256", "256", str(ICON), "--out", str(OUT / "icon.
     "How to get help with Kistulentz, install it, set up or turn off AI, and find your documents.",
     depth=1), encoding="utf-8")
 
-landing = """
-<h1>A Markdown editor for writers, for Mac.</h1>
-<p class="muted">Write and organize a book in plain Markdown files, with live readability guidance as you type.</p>
-<div class="card">
-<p><strong>Your writing stays yours.</strong> Your documents are ordinary files in folders you choose.
-There are no ads, no analytics and no accounts to create. AI is optional, and you see what will be sent
-before anything goes.</p>
-<p><a href="privacy/">Read the privacy policy</a></p>
-</div>
-<p>Questions or ideas? <a href="support/">Get support</a> or email
-<a href="mailto:kistulentz@withsasquatch.com">kistulentz@withsasquatch.com</a>.</p>
-"""
-(OUT / "index.html").write_text(page("Kistulentz", landing,
-    "Kistulentz is a Markdown editor for writers, for Mac."), encoding="utf-8")
+# The front page is docs/site. Its buttons go to the Mac App Store once APP_ID is set; until then they
+# say it's coming soon and open an email to ask for word when it's out.
+PRICE = "$19.99"
+APP_ID = None   # the Mac App Store app's Apple ID, as a string, from App Store Connect > App Information
+# Apple's number for this developer, from App Store Connect > Analytics > Campaigns. With it, Campaigns tells
+# downloads from each button apart ("site-hero", "site-demo"...), once five people have come through one.
+PROVIDER = "129715574"
+NOTIFY = "mailto:kistulentz@withsasquatch.com?subject=Tell%20me%20when%20Kistulentz%20is%20out"
+
+
+def cta(match):
+    if APP_ID:
+        url = f"https://apps.apple.com/app/apple-store/id{APP_ID}?pt={PROVIDER}&ct=site-{match[1]}&mt=8"
+        label = "Get Kistulentz" if match[1] == "bar" else "Get it on the Mac App Store"
+    else:
+        url, label = NOTIFY, "Tell me when it’s out"
+    return f'<a class="buy" href="{html.escape(url)}">{label}</a>'
+
+
+shutil.copytree(ROOT / "docs/site", OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
+landing = (ROOT / "docs/site/index.html").read_text(encoding="utf-8")
+landing = re.sub(r"\{\{CTA:(\w+)\}\}", cta, landing).replace("{{PRICE}}", PRICE)
+landing = landing.replace("{{AVAIL}}", "On the Mac App Store" if APP_ID else "Coming soon to the Mac App Store")
+(OUT / "index.html").write_text(landing, encoding="utf-8")
 print("Built", OUT)
