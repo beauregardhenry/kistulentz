@@ -115,6 +115,10 @@ main section,.last{padding:6rem 1.25rem}
 .cost b{font-family:var(--serif);font-size:3.6rem;letter-spacing:-.02em;margin-right:.3rem}
 .per{color:var(--muted);margin:.3rem 0 1.6rem}
 .plan .ticks{text-align:left;margin-bottom:1.9rem}
+.pay{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.6rem}
+.pay p+p{color:var(--muted);margin:.3rem 0 1.1rem}
+.give{display:inline-block;border:2px solid var(--navy);border-radius:10px;padding:.6rem 1.3rem;color:var(--navy);font-weight:700;text-decoration:none}
+.give:hover{background:var(--navy);color:#fff}
 
 .answers{max-width:54rem;margin:0 auto}
 .answers h2{text-align:center}
