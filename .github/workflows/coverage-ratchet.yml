@@ -15,6 +15,14 @@ on:
   push:
     branches:
       - main
+    # Only these can move the number, and Mac runners are scarce.
+    paths:
+      - "AppSources/**"
+      - "Tests/**"
+      - Package.swift
+      - coverage-baseline.txt
+      - scripts/check-coverage.sh
+      - .github/workflows/coverage-ratchet.yml
 
 permissions:
   contents: read

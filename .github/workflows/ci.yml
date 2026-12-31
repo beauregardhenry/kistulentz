@@ -11,12 +11,44 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # New pushes replace a pull request's older run. Each merge to main gets its own, or a website change
+  # could cancel an app change's tests and then skip its own.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Check whether the app is affected
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - name: Look at the changed files
+        id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash   # with pipefail, so a failed git diff fails the job and the tests run
+        run: |
+          case "$EVENT" in
+            # A pull request is checked out merged into its base, which is the first parent.
+            pull_request) base="$(git rev-parse HEAD^1)" ;;
+            push) base="$BEFORE"; git fetch --quiet --depth=1 origin "$base" ;;
+            *) echo "Started by hand, so running the tests."; echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          skip="$(git diff --name-only --no-renames -z "$base" HEAD | ./scripts/ci-can-skip-mac-tests.sh)"
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
   build-and-test:
     name: Swift tests and app bundle
+    # Skipped only on a definite "true". If the "changes" job fails, this still runs: GitHub counts a skipped
+    # required check as passed, so a broken check there must never skip the tests.
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.skip != 'true' }}
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -40,6 +72,10 @@ jobs:
 
   ui-tests:
     name: macOS UI regression tests
+    # Skipped only on a definite "true". If the "changes" job fails, this still runs: GitHub counts a skipped
+    # required check as passed, so a broken check there must never skip the tests.
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.skip != 'true' }}
     runs-on: macos-15
     timeout-minutes: 30
     steps:
