@@ -14,6 +14,11 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "Tests/**"
+      - test-count-baseline.txt
+      - scripts/check-test-count.sh
+      - .github/workflows/test-count-ratchet.yml
 
 permissions:
   contents: read
@@ -25,7 +30,7 @@ concurrency:
 jobs:
   ratchet:
     name: Ratchet the test count baseline
-    runs-on: macos-15
+    runs-on: ubuntu-latest   # counting is a grep, so it needs no Mac
     timeout-minutes: 5
     if: "!contains(github.event.head_commit.message, '[skip ratchet]')"
     steps:
@@ -36,6 +41,8 @@ jobs:
           # Its only bypass is a deploy key, so push over SSH with one (see the header above).
           # Unset, checkout falls back to the read-only token: the job measures but cannot push.
           ssh-key: ${{ secrets.RATCHET_DEPLOY_KEY }}
+      - name: Install zsh, which the script is written in
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh
       - name: Measure test counts and raise either baseline that climbed
         run: ./scripts/check-test-count.sh --update-if-higher
       - name: Commit and push the baseline if it changed
