@@ -141,28 +141,37 @@ subprocess.run(["sips", "-z", "256", "256", str(ICON), "--out", str(OUT / "icon.
     "How to get help with Kistulentz, install it, set up or turn off AI, and find your documents.",
     depth=1), encoding="utf-8")
 
-# The front page is docs/site. Its buttons go to the Mac App Store once APP_ID is set; until then they
-# say it's coming soon and open an email to ask for word when it's out.
-PRICE = "$19.99"
-APP_ID = None   # the Mac App Store app's Apple ID, as a string, from App Store Connect > App Information
-# Apple's number for this developer, from App Store Connect > Analytics > Campaigns. With it, Campaigns tells
-# downloads from each button apart ("site-hero", "site-demo"...), once five people have come through one.
-PROVIDER = "129715574"
-NOTIFY = "mailto:kistulentz@withsasquatch.com?subject=Tell%20me%20when%20Kistulentz%20is%20out"
+# The front page is docs/site. Its buttons download the DMG straight from the GitHub release, so change
+# RELEASE after each one is published. Phones can't use a DMG, so their sticky button goes to the price card.
+RELEASE = "0.25.0"
+NOTARIZED = False   # True once RELEASE is notarized by Apple; until then the page explains the first-open warning
+DOWNLOAD = (f"https://github.com/beauregardhenry/kistulentz/releases/download/v{RELEASE}/"
+            f"Kistulentz-{RELEASE}-macOS-universal.dmg")
+SUGGESTED = "$25"
+PAY_URL = None      # the payment page, where people choose their own amount; while None the page doesn't ask
 
 
 def cta(match):
-    if APP_ID:
-        url = f"https://apps.apple.com/app/apple-store/id{APP_ID}?pt={PROVIDER}&ct=site-{match[1]}&mt=8"
-        label = "Get Kistulentz" if match[1] == "bar" else "Get it on the Mac App Store"
-    else:
-        url, label = NOTIFY, "Tell me when it’s out"
-    return f'<a class="buy" href="{html.escape(url)}">{label}</a>'
+    if match[1] == "bar":
+        return '<a class="buy" href="#price">Get it free for your Mac</a>'
+    return f'<a class="buy" href="{html.escape(DOWNLOAD)}">Download for free</a>'
 
+
+FIRST_OPEN = "" if NOTARIZED else ('<p class="fine">macOS may block the first open. '
+                                   '<a href="support/">Here’s how to allow it.</a></p>')
+PAY = f"""<div class="pay">
+        <p><b>Pay what you want</b></p>
+        <p>{SUGGESTED} suggested. It’s optional, and it helps keep Kistulentz going.</p>
+        <a class="give" href="{html.escape(PAY_URL)}">Choose an amount</a>
+      </div>""" if PAY_URL else ""
+PAY_ANSWER = f" If it earns a place in your work, you can pay what you want; {SUGGESTED} is suggested." if PAY_URL else ""
 
 shutil.copytree(ROOT / "docs/site", OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
 landing = (ROOT / "docs/site/index.html").read_text(encoding="utf-8")
-landing = re.sub(r"\{\{CTA:(\w+)\}\}", cta, landing).replace("{{PRICE}}", PRICE)
-landing = landing.replace("{{AVAIL}}", "On the Mac App Store" if APP_ID else "Coming soon to the Mac App Store")
+landing = re.sub(r"\{\{CTA:(\w+)\}\}", cta, landing)
+for name, value in {"FIRST_OPEN": FIRST_OPEN, "PAY": PAY, "PAY_ANSWER": PAY_ANSWER, "RELEASE": RELEASE}.items():
+    landing = landing.replace("{{" + name + "}}", value)
 (OUT / "index.html").write_text(landing, encoding="utf-8")
 print("Built", OUT)
+if not PAY_URL:
+    print("PAY_URL isn't set, so the page has no way to pay.")
