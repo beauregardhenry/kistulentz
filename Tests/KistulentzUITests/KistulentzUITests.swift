@@ -504,14 +504,14 @@ final class KistulentzUITests: KistulentzUITestCase {
         XCTAssertTrue(whatsNewItem.waitForExistence(timeout: 3))
         whatsNewItem.click()
 
-        let title = app.staticTexts["What’s New in Kistulentz 0.25.0"]
+        let title = app.staticTexts["What’s New in Kistulentz 0.25.1"]
         XCTAssertTrue(title.waitForExistence(timeout: 5))
-        let lighterParserSummary = app.descendants(matching: .any)["WhatsNewLighterParser"].firstMatch
-        XCTAssertTrue(lighterParserSummary.exists)
-        let dailyRecapSummary = app.descendants(matching: .any)["WhatsNewDailyRecap"].firstMatch
-        XCTAssertTrue(dailyRecapSummary.exists)
-        let exerciseFocusSummary = app.descendants(matching: .any)["WhatsNewExerciseFocus"].firstMatch
-        XCTAssertTrue(exerciseFocusSummary.exists)
+        let privateHTMLSummary = app.descendants(matching: .any)["WhatsNewPrivateHTML"].firstMatch
+        XCTAssertTrue(privateHTMLSummary.exists)
+        let encodingSummary = app.descendants(matching: .any)["WhatsNewWebPageEncoding"].firstMatch
+        XCTAssertTrue(encodingSummary.exists)
+        let ollamaButtonSummary = app.descendants(matching: .any)["WhatsNewOllamaButton"].firstMatch
+        XCTAssertTrue(ollamaButtonSummary.exists)
         app.buttons["Continue"].click()
         XCTAssertFalse(title.waitForExistence(timeout: 2))
     }

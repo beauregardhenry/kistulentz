@@ -5,13 +5,13 @@ SYSTEM REQUIREMENTS
 - macOS Sequoia 15 or later
 - Apple silicon or Intel Mac
 
-NEW IN 0.25.0 FRIEND PREVIEW
-- A lighter touch on your Mac: the English pack's language model unloads itself after three
-  idle minutes, and a new "While you write" setting (Responsive, Balanced, Off) controls how
-  eagerly it parses as you type. Balanced is the new default.
-- Today's recap in Your Writing Growth compares today's writing with your own usual day, and
-  never judges how much you wrote.
-- Self-Edit Exercises now say which suggestions they are leaning toward.
+NEW IN 0.25.1 FRIEND PREVIEW
+- Reading a web page stays on your Mac: saved web pages, imported HTML documents, and damaged
+  EPUB chapters can no longer load images or styles from the sites they link to. Your writing
+  was never sent.
+- Accents, curly quotes, and other special characters come through correctly in many more
+  imported HTML documents and saved web pages.
+- The Ollama button in Settings now says "Use Ollama for AI Features". Polish never uses AI.
 
 INSTALL
 1. Drag Kistulentz into the Applications folder.
