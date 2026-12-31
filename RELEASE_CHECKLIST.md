@@ -66,8 +66,9 @@ One-time setup, done by the Apple Developer account holder:
   restrict that environment to `v*` tags so a branch workflow can never read them.
 
 Before the first signed release, run **Test or publish release** manually (it builds and verifies
-without publishing). Confirm the log shows `Signing with: Developer ID Application: ...`, then
-download the DMG on a Mac that has never run Kistulentz and confirm it opens by double-click with
+without publishing). Confirm the log shows `Signing with the Developer ID Application certificate for
+team 8K5724Q6WR.` and that the certificate holder's name appears nowhere in it (the workflow masks it
+as `***`), then download the DMG on a Mac that has never run Kistulentz and confirm it opens by double-click with
 no Privacy & Security detour. Only then drop the "Open Anyway" instructions from `README.md`,
 `FRIEND_TESTING.md`, and `DistributionAssets/FIRST OPEN - Kistulentz.txt`.
 
